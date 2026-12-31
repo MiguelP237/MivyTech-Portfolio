@@ -1,140 +1,63 @@
-# MivyTech | Engineering Portfolio
+![MivyTech by Miguel Pokam. English desktop and French mobile views of the IT services platform.](assets/mivytech.jpg)
 
-> A bilingual IT services and e-commerce platform built with a focus on data integrity, backend architecture, security and software quality.
+[**Booking walkthrough**](#booking-walkthrough) · [**Database design**](architecture/database-design.md) · [**Data flows**](architecture/data-flow.md) · [**System architecture**](architecture/system-design.md) · [**Gallery**](screenshots/)
 
-## About the Project
+# MivyTech | Engineering portfolio
 
-MivyTech is an entrepreneurial technology project designed to simplify access to IT services through a centralized digital platform.
+Customers in Québec’s Eastern Townships can find IT services in French or English, book a visit and pay a deposit. Staff manage the same appointments alongside calendar events and payment records.
 
-The platform combines service management, appointment scheduling, e-commerce, payment processing, customer accounts and automated notifications.
+**Miguel Pokam** · Computer Science Technology student focused on data engineering · [GitHub](https://github.com/MiguelP237) · [Contribution profile](docs/my-contributions.md)
 
-This repository presents selected technical aspects of the project without exposing its proprietary source code or confidential business information.
+## Booking walkthrough
 
-## Application Showcase
+### 01 · Choose a time and review the deposit
 
-### Bilingual platform
+A customer picks a [service](screenshots/desktop/booking-services.png), checks available times and reviews the amount due before paying. Select either screen to see the full detail.
 
-![MivyTech English homepage](screenshots/navigation/desktop-en.png)
+| Available appointments | Deposit and remaining balance |
+| :--- | :--- |
+| [![Booking calendar and available time slots](screenshots/desktop/booking-availability.png)](screenshots/desktop/booking-availability.png) | [![Appointment summary and payment breakdown](screenshots/desktop/booking-payment-review.png)](screenshots/desktop/booking-payment-review.png) |
 
-[French homepage](screenshots/navigation/desktop-fr.png) · [Service navigation](screenshots/navigation/mega-services-en.png) · [Shop navigation](screenshots/navigation/mega-shop-final.png)
+### 02 · Manage the schedule
 
-### Appointment scheduling
+The weekly calendar brings appointments and blocked periods into one view. An external calendar can change after a customer opens the booking page. That makes the age of the availability data important when confirming a time.
 
-| Service selection | Appointment availability |
-| --- | --- |
-| ![Service selection](screenshots/desktop/booking-services.png) | ![Availability](screenshots/desktop/booking-availability.png) |
+![Weekly administrator calendar with appointments and blocked time](screenshots/administration/calendar-week-desktop.png)
 
-[Payment review](screenshots/desktop/booking-payment-review.png) · [Rescheduling](screenshots/desktop/booking-rescheduled.png) · [Cancellation](screenshots/desktop/booking-cancelled.png)
+[Google Calendar settings](screenshots/administration/calendar-integration-desktop.png) · [Mobile schedule](screenshots/mobile/calendar-list-mobile.png) · [Booking management](screenshots/administration/booking-management.png)
 
-### Administration and calendar
+### 03 · Follow changes after payment
 
-![Booking management](screenshots/administration/booking-management.png)
+A [rescheduled appointment](screenshots/desktop/booking-rescheduled.png) changes the schedule. A [cancellation](screenshots/desktop/booking-cancelled.png) can also require a refund. Staff need to distinguish the appointment status from the payment status while reviewing the [booking history](screenshots/administration/booking-history.png).
 
-[Calendar integration](screenshots/administration/calendar-integration-desktop.png) · [Weekly calendar](screenshots/administration/calendar-week-desktop.png) · [Booking history](screenshots/administration/booking-history.png)
+## Data engineering
 
-### Customer accounts and security
+**How many bookings did we receive?** Counting calendar entries can overstate demand when an appointment moves. For a reporting dataset, I would count each original booking once and track changes separately.
 
-| Authentication | Rate limiting |
-| --- | --- |
-| ![Login](screenshots/desktop/login.png) | ![Rate limiting](screenshots/desktop/rate-limiting.png) |
+| Question | Unit of analysis | Data quality check |
+| :--- | :--- | :--- |
+| How many customers booked a service? | One customer per service in the reporting period | Count distinct customer identifiers and report unidentified bookings separately |
+| How often do appointments move? | One rescheduling event | Distinguish a new change from a retried request |
+| How much was refunded? | One successful refund | Reconcile amounts with payments in the same currency |
 
-[Customer profile](screenshots/desktop/profile.png) · [Email verification](screenshots/mobile/email-verification.png) · [Expired link handling](screenshots/mobile/expired-token.png)
+This is a proposed analytical use of operational data. The [relational model](architecture/database-design.md) and [workflow diagrams](architecture/data-flow.md) simplify the commercial system for public discussion.
 
-### Responsive mobile experience
+## Accounts on mobile
 
-<p align="center">
-  <img src="screenshots/navigation/mobile.png" width="30%" alt="Mobile homepage">
-  <img src="screenshots/mobile/booking-french.png" width="30%" alt="Mobile booking in French">
-  <img src="screenshots/mobile/login.png" width="30%" alt="Mobile login">
-</p>
+| Registration | Email verification | Expired link |
+| :---: | :---: | :---: |
+| ![French sign-up form](screenshots/mobile/account-creation.png) | ![French email confirmation screen](screenshots/mobile/email-verification.png) | ![Expired account link](screenshots/mobile/expired-token.png) |
 
-[Browse the complete screenshot gallery](screenshots/)
+[Sign in](screenshots/desktop/login.png) · [Rate limiting](screenshots/desktop/rate-limiting.png) · [Password reset](screenshots/mobile/password-reset.png) · [Customer profile](screenshots/desktop/profile.png)
 
-## Technology Stack
+## Technical guide
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+| Explore | Technologies and practices |
+| :--- | :--- |
+| [Project overview](docs/project-overview.md) | [English homepage](screenshots/navigation/desktop-en.png), [French homepage](screenshots/navigation/desktop-fr.png), [mobile navigation](screenshots/navigation/mega-mobile-final.png) |
+| [Application architecture](architecture/system-design.md) | TypeScript, Next.js, Stripe, Google Calendar and email notifications |
+| [Database design](architecture/database-design.md) | PostgreSQL, Drizzle ORM, migrations and transactions |
+| [Security](security/security-overview.md) | Better Auth, role-based permissions, rate limiting and Gitleaks |
+| [Testing strategy](testing/testing-strategy.md) | Vitest, Playwright, Docker and GitHub Actions |
 
-## Core Features
-
-- Bilingual service catalog
-- E-commerce and order management
-- Appointment scheduling
-- Customer account management
-- Payment processing
-- Financial document generation
-- Calendar integration
-- Automated email notifications
-- Administrative dashboard
-
-## Engineering Highlights
-
-### Data and Database Engineering
-
-- PostgreSQL relational database design
-- Database schema evolution and migrations
-- Transaction management
-- Data integrity and consistency
-- Structured business data
-- Idempotent operations
-
-### Backend Engineering
-
-- API design
-- Modular application architecture
-- Business logic separation
-- External service integrations
-- Error handling
-
-### Security
-
-- Authentication and authorization
-- Role-based access control
-- Sensitive configuration management
-- Secret detection with Gitleaks
-- Rate limiting
-
-### Software Quality and DevOps
-
-- Unit testing
-- Integration testing
-- End-to-end testing with Playwright
-- Docker-based development
-- Continuous integration with GitHub Actions
-- Git version control
-
-## Portfolio Documentation
-
-| Topic | Technical documentation |
-| --- | --- |
-| System architecture | [System design](architecture/system-design.md) |
-| Data engineering | [Database design](architecture/database-design.md) |
-| Operational workflows | [Data flows](architecture/data-flow.md) |
-| Security | [Security overview](security/security-overview.md) |
-| Quality assurance | [Testing strategy](testing/testing-strategy.md) |
-| Project scope | [Project overview](docs/project-overview.md) |
-| Professional profile | [Contribution profile](docs/my-contributions.md) |
-
-The diagrams are simplified public representations, not production schema exports.
-
-## Professional Focus
-
-This project supports my development as an aspiring Data Engineer, with particular emphasis on relational databases, data integrity, backend systems and secure data processing.
-
-## Author
-
-**Miguel Pokam**
-
-Computer Science Technology Student | Aspiring Data Engineer
-
-[GitHub Profile](https://github.com/MiguelP237)
-
-## Confidentiality
-
-MivyTech is a collaborative entrepreneurial project.
-
-The production source code remains private. This public repository is intended exclusively for professional and educational presentation.
+MivyTech is a collaborative business project. This portfolio shares selected interfaces and engineering notes. The application source code and production configuration remain private.
