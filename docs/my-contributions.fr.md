@@ -2,7 +2,7 @@
 
 # Mon parcours dans le projet
 
-**Miguel Pokam** · Étudiant en techniques de l’informatique · Sherbrooke, Québec
+**Miguele Pokam** · Étudiant en techniques de l’informatique · Sherbrooke, Québec
 
 MivyTech est un projet d’équipe. Je m’intéresse particulièrement aux liens entre les actions des clients et les données qui permettent d’en assurer le suivi.
 

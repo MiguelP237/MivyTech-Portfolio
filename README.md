@@ -1,6 +1,6 @@
 **Français** | [English](README.en.md)
 
-![MivyTech, portfolio technique de Miguel Pokam. Accueil en anglais sur ordinateur et en français sur téléphone.](assets/mivytech-fr.jpg)
+![MivyTech, portfolio technique de Miguele Pokam. Accueil en anglais sur ordinateur et en français sur téléphone.](assets/mivytech-fr.jpg)
 
 [**Réservation**](#réservation) · [**Modèle de données**](architecture/database-design.fr.md) · [**Flux de données**](architecture/data-flow.fr.md) · [**Architecture**](architecture/system-design.fr.md) · [**Galerie**](screenshots/)
 
@@ -8,7 +8,7 @@
 
 En Estrie, les clients de MivyTech peuvent choisir un service informatique en français ou en anglais, réserver une plage horaire et verser un acompte. L’équipe peut ensuite suivre les rendez-vous, les paiements et les changements à l’horaire.
 
-**Miguel Pokam** · Étudiant en techniques de l’informatique à Sherbrooke, passionné d’ingénierie des données · [GitHub](https://github.com/MiguelP237) · [Mon parcours](docs/my-contributions.fr.md)
+**Miguele Pokam** · Étudiant en techniques de l’informatique à Sherbrooke, passionné d’ingénierie des données · [GitHub](https://github.com/MiguelP237) · [Mon parcours](docs/my-contributions.fr.md)
 
 ## Réservation
 

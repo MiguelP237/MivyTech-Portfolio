@@ -2,7 +2,7 @@
 
 # Professional contribution profile
 
-**Miguel Pokam | Computer Science Technology Student | Aspiring Data Engineer**
+**Miguele Pokam | Computer Science Technology Student | Aspiring Data Engineer**
 
 MivyTech is a collaborative entrepreneurial project. This portfolio presents engineering areas explored through the project:
 

@@ -1,6 +1,6 @@
 [Français](README.md) | **English**
 
-![MivyTech by Miguel Pokam. English desktop and French mobile views of the IT services platform.](assets/mivytech.jpg)
+![MivyTech by Miguele Pokam. English desktop and French mobile views of the IT services platform.](assets/mivytech.jpg)
 
 [**Booking walkthrough**](#booking-walkthrough) · [**Database design**](architecture/database-design.md) · [**Data flows**](architecture/data-flow.md) · [**System architecture**](architecture/system-design.md) · [**Gallery**](screenshots/)
 
@@ -8,7 +8,7 @@
 
 Customers in Québec’s Eastern Townships can find IT services in French or English, book a visit and pay a deposit. Staff manage the same appointments alongside calendar events and payment records.
 
-**Miguel Pokam** · Computer Science Technology student focused on data engineering · [GitHub](https://github.com/MiguelP237) · [Contribution profile](docs/my-contributions.md)
+**Miguele Pokam** · Computer Science Technology student focused on data engineering · [GitHub](https://github.com/MiguelP237) · [Contribution profile](docs/my-contributions.md)
 
 ## Booking walkthrough
 
