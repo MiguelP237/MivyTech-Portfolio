@@ -1,4 +1,3 @@
-
 # MivyTech | Engineering Portfolio
 
 > A bilingual IT services and e-commerce platform built with a focus on data integrity, backend architecture, security and software quality.
@@ -10,6 +9,46 @@ MivyTech is an entrepreneurial technology project designed to simplify access to
 The platform combines service management, appointment scheduling, e-commerce, payment processing, customer accounts and automated notifications.
 
 This repository presents selected technical aspects of the project without exposing its proprietary source code or confidential business information.
+
+## Application Showcase
+
+### Bilingual platform
+
+![MivyTech English homepage](screenshots/navigation/desktop-en.png)
+
+[French homepage](screenshots/navigation/desktop-fr.png) · [Service navigation](screenshots/navigation/mega-services-en.png) · [Shop navigation](screenshots/navigation/mega-shop-final.png)
+
+### Appointment scheduling
+
+| Service selection | Appointment availability |
+| --- | --- |
+| ![Service selection](screenshots/desktop/booking-services.png) | ![Availability](screenshots/desktop/booking-availability.png) |
+
+[Payment review](screenshots/desktop/booking-payment-review.png) · [Rescheduling](screenshots/desktop/booking-rescheduled.png) · [Cancellation](screenshots/desktop/booking-cancelled.png)
+
+### Administration and calendar
+
+![Booking management](screenshots/administration/booking-management.png)
+
+[Calendar integration](screenshots/administration/calendar-integration-desktop.png) · [Weekly calendar](screenshots/administration/calendar-week-desktop.png) · [Booking history](screenshots/administration/booking-history.png)
+
+### Customer accounts and security
+
+| Authentication | Rate limiting |
+| --- | --- |
+| ![Login](screenshots/desktop/login.png) | ![Rate limiting](screenshots/desktop/rate-limiting.png) |
+
+[Customer profile](screenshots/desktop/profile.png) · [Email verification](screenshots/mobile/email-verification.png) · [Expired link handling](screenshots/mobile/expired-token.png)
+
+### Responsive mobile experience
+
+<p align="center">
+  <img src="screenshots/navigation/mobile.png" width="30%" alt="Mobile homepage">
+  <img src="screenshots/mobile/booking-french.png" width="30%" alt="Mobile booking in French">
+  <img src="screenshots/mobile/login.png" width="30%" alt="Mobile login">
+</p>
+
+[Browse the complete screenshot gallery](screenshots/)
 
 ## Technology Stack
 
@@ -70,7 +109,7 @@ This repository presents selected technical aspects of the project without expos
 
 ## Portfolio Documentation
 
-Detailed architecture diagrams, database models, data flows, selected technical examples and application screenshots will be added progressively.
+The application screenshot gallery is available above. Detailed architecture diagrams, database models, data flows and selected technical examples are planned for future documentation updates.
 
 ## Professional Focus
 
