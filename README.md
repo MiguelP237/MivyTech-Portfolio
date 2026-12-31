@@ -1,63 +1,65 @@
-![MivyTech by Miguel Pokam. English desktop and French mobile views of the IT services platform.](assets/mivytech.jpg)
+**Français** | [English](README.en.md)
 
-[**Booking walkthrough**](#booking-walkthrough) · [**Database design**](architecture/database-design.md) · [**Data flows**](architecture/data-flow.md) · [**System architecture**](architecture/system-design.md) · [**Gallery**](screenshots/)
+![MivyTech, portfolio technique de Miguel Pokam. Accueil en anglais sur ordinateur et en français sur téléphone.](assets/mivytech-fr.jpg)
 
-# MivyTech | Engineering portfolio
+[**Réservation**](#réservation) · [**Modèle de données**](architecture/database-design.fr.md) · [**Flux de données**](architecture/data-flow.fr.md) · [**Architecture**](architecture/system-design.fr.md) · [**Galerie**](screenshots/)
 
-Customers in Québec’s Eastern Townships can find IT services in French or English, book a visit and pay a deposit. Staff manage the same appointments alongside calendar events and payment records.
+# MivyTech | Portfolio technique
 
-**Miguel Pokam** · Computer Science Technology student focused on data engineering · [GitHub](https://github.com/MiguelP237) · [Contribution profile](docs/my-contributions.md)
+En Estrie, les clients de MivyTech peuvent choisir un service informatique en français ou en anglais, réserver une plage horaire et verser un acompte. L’équipe peut ensuite suivre les rendez-vous, les paiements et les changements à l’horaire.
 
-## Booking walkthrough
+**Miguel Pokam** · Étudiant en techniques de l’informatique à Sherbrooke, passionné d’ingénierie des données · [GitHub](https://github.com/MiguelP237) · [Mon parcours](docs/my-contributions.fr.md)
 
-### 01 · Choose a time and review the deposit
+## Réservation
 
-A customer picks a [service](screenshots/desktop/booking-services.png), checks available times and reviews the amount due before paying. Select either screen to see the full detail.
+### 01 · Choisir une plage horaire et vérifier l’acompte
 
-| Available appointments | Deposit and remaining balance |
+Après avoir choisi un [service](screenshots/desktop/booking-services.png), le client consulte les disponibilités et vérifie le montant à payer. Cliquez sur une capture pour l’agrandir.
+
+| Plages disponibles | Acompte et solde à payer |
 | :--- | :--- |
-| [![Booking calendar and available time slots](screenshots/desktop/booking-availability.png)](screenshots/desktop/booking-availability.png) | [![Appointment summary and payment breakdown](screenshots/desktop/booking-payment-review.png)](screenshots/desktop/booking-payment-review.png) |
+| [![Sélection de la date et de l’heure](screenshots/desktop/booking-availability.png)](screenshots/desktop/booking-availability.png) | [![Résumé du rendez-vous et du paiement](screenshots/desktop/booking-payment-review.png)](screenshots/desktop/booking-payment-review.png) |
 
-### 02 · Manage the schedule
+### 02 · Coordonner les horaires
 
-The weekly calendar brings appointments and blocked periods into one view. An external calendar can change after a customer opens the booking page. That makes the age of the availability data important when confirming a time.
+La vue hebdomadaire regroupe les rendez-vous et les périodes d’indisponibilité. Si un événement s’ajoute dans Google Agenda après l’ouverture du formulaire, la plage choisie peut devenir indisponible. La date de la dernière synchronisation devient donc importante au moment de confirmer la réservation.
 
-![Weekly administrator calendar with appointments and blocked time](screenshots/administration/calendar-week-desktop.png)
+![Calendrier hebdomadaire de l’équipe](screenshots/administration/calendar-week-desktop.png)
 
-[Google Calendar settings](screenshots/administration/calendar-integration-desktop.png) · [Mobile schedule](screenshots/mobile/calendar-list-mobile.png) · [Booking management](screenshots/administration/booking-management.png)
+[Paramètres de Google Agenda](screenshots/administration/calendar-integration-desktop.png) · [Horaire sur téléphone](screenshots/mobile/calendar-list-mobile.png) · [Gestion des réservations](screenshots/administration/booking-management.png)
 
-### 03 · Follow changes after payment
+### 03 · Suivre les changements après le paiement
 
-A [rescheduled appointment](screenshots/desktop/booking-rescheduled.png) changes the schedule. A [cancellation](screenshots/desktop/booking-cancelled.png) can also require a refund. Staff need to distinguish the appointment status from the payment status while reviewing the [booking history](screenshots/administration/booking-history.png).
+Un [report](screenshots/desktop/booking-rescheduled.png) modifie l’horaire. Une [annulation](screenshots/desktop/booking-cancelled.png) peut aussi entraîner un remboursement. Dans [l’historique](screenshots/administration/booking-history.png), l’équipe doit pouvoir distinguer un rendez-vous annulé d’un paiement effectivement remboursé.
 
-## Data engineering
+## Ingénierie des données
 
-**How many bookings did we receive?** Counting calendar entries can overstate demand when an appointment moves. For a reporting dataset, I would count each original booking once and track changes separately.
+**Combien de réservations avons-nous reçues cette semaine?** Si un client déplace deux fois le même rendez-vous, il a fait une réservation et deux changements. Pour mesurer la demande, je compterais chaque réservation une seule fois, à sa date de création.
 
-| Question | Unit of analysis | Data quality check |
+| Question | Unité d’analyse | Contrôle de qualité |
 | :--- | :--- | :--- |
-| How many customers booked a service? | One customer per service in the reporting period | Count distinct customer identifiers and report unidentified bookings separately |
-| How often do appointments move? | One rescheduling event | Distinguish a new change from a retried request |
-| How much was refunded? | One successful refund | Reconcile amounts with payments in the same currency |
+| Combien de clients ont réservé chaque service? | Un client par service et par période | Compter les clients distincts et isoler les réservations sans identifiant client |
+| Combien de reports ont eu lieu? | Un changement d’horaire | Distinguer un nouveau report de la retransmission d’une demande |
+| Quel montant a été remboursé? | Un remboursement confirmé | Rapprocher les remboursements et les paiements dans la même devise |
 
-This is a proposed analytical use of operational data. The [relational model](architecture/database-design.md) and [workflow diagrams](architecture/data-flow.md) simplify the commercial system for public discussion.
+Ces indicateurs illustrent une piste d’analyse. Le [modèle relationnel](architecture/database-design.fr.md) et les [flux de données](architecture/data-flow.fr.md) présentent une version simplifiée du système.
 
-## Accounts on mobile
+## Comptes clients sur mobile
 
-| Registration | Email verification | Expired link |
+| Inscription | Vérification du courriel | Lien expiré |
 | :---: | :---: | :---: |
-| ![French sign-up form](screenshots/mobile/account-creation.png) | ![French email confirmation screen](screenshots/mobile/email-verification.png) | ![Expired account link](screenshots/mobile/expired-token.png) |
+| ![Création de compte](screenshots/mobile/account-creation.png) | ![Confirmation du courriel](screenshots/mobile/email-verification.png) | ![Lien de récupération expiré](screenshots/mobile/expired-token.png) |
 
-[Sign in](screenshots/desktop/login.png) · [Rate limiting](screenshots/desktop/rate-limiting.png) · [Password reset](screenshots/mobile/password-reset.png) · [Customer profile](screenshots/desktop/profile.png)
+[Connexion](screenshots/desktop/login.png) · [Limitation des tentatives](screenshots/desktop/rate-limiting.png) · [Réinitialisation du mot de passe](screenshots/mobile/password-reset.png) · [Profil client](screenshots/desktop/profile.png)
 
-## Technical guide
+## Documentation technique
 
-| Explore | Technologies and practices |
+| Rubrique | Technologies et exemples |
 | :--- | :--- |
-| [Project overview](docs/project-overview.md) | [English homepage](screenshots/navigation/desktop-en.png), [French homepage](screenshots/navigation/desktop-fr.png), [mobile navigation](screenshots/navigation/mega-mobile-final.png) |
-| [Application architecture](architecture/system-design.md) | TypeScript, Next.js, Stripe, Google Calendar and email notifications |
-| [Database design](architecture/database-design.md) | PostgreSQL, Drizzle ORM, migrations and transactions |
-| [Security](security/security-overview.md) | Better Auth, role-based permissions, rate limiting and Gitleaks |
-| [Testing strategy](testing/testing-strategy.md) | Vitest, Playwright, Docker and GitHub Actions |
+| [Présentation du projet](docs/project-overview.fr.md) | [Accueil en français](screenshots/navigation/desktop-fr.png), [accueil en anglais](screenshots/navigation/desktop-en.png), [navigation mobile](screenshots/navigation/mega-mobile-final.png) |
+| [Architecture](architecture/system-design.fr.md) | TypeScript, Next.js, Stripe, Google Agenda et notifications par courriel |
+| [Base de données](architecture/database-design.fr.md) | PostgreSQL, Drizzle ORM, migrations et transactions |
+| [Sécurité](security/security-overview.fr.md) | Better Auth, permissions par rôle, limitation des tentatives et Gitleaks |
+| [Stratégie de tests](testing/testing-strategy.fr.md) | Vitest, Playwright, Docker et GitHub Actions |
 
-MivyTech is a collaborative business project. This portfolio shares selected interfaces and engineering notes. The application source code and production configuration remain private.
+MivyTech est un projet entrepreneurial collaboratif. Ce portfolio présente des captures de l’application dans ses deux langues. Le code source et la configuration de production restent privés.

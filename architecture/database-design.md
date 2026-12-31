@@ -1,3 +1,5 @@
+[Français](database-design.fr.md) | **English**
+
 # Database engineering
 
 PostgreSQL provides relational persistence for the platform. Drizzle supports schema management and migrations.
@@ -27,4 +29,4 @@ This simplified model illustrates business relationships. Entity names, cardinal
 
 Operational records can support future analytical datasets for booking activity, order lifecycle and service demand. Any future analytical pipeline should define its grain, handle duplicates and exclude unnecessary personal information. This is an extension opportunity, not a claim of an existing production warehouse.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

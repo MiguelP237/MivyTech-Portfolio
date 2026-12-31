@@ -1,3 +1,5 @@
+[Français](security-overview.fr.md) | **English**
+
 # Security overview
 
 Security is a cross-cutting concern in MivyTech, particularly for customer accounts, administrative operations and payment-related workflows.
@@ -23,4 +25,4 @@ Additional account lifecycle examples: [email verification](../screenshots/mobil
 
 This overview is not a penetration test, compliance certification or guarantee of security. Production configuration and proprietary implementation details are intentionally excluded.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

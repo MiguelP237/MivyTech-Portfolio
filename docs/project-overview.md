@@ -1,3 +1,5 @@
+[Français](project-overview.fr.md) | **English**
+
 # Project overview
 
 MivyTech is a collaborative entrepreneurial project focused on making IT services accessible through a bilingual digital platform.
@@ -16,4 +18,4 @@ The project combines TypeScript, Next.js, PostgreSQL, Docker, Stripe and automat
 
 This public repository presents selected project evidence. It is not a distribution of the production application.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

@@ -1,3 +1,5 @@
+[Français](my-contributions.fr.md) | **English**
+
 # Professional contribution profile
 
 **Miguel Pokam | Computer Science Technology Student | Aspiring Data Engineer**
@@ -10,6 +12,10 @@ MivyTech is a collaborative entrepreneurial project. This portfolio presents eng
 - Authentication, access control and secure configuration.
 - Automated testing, version control and technical documentation.
 
+## Portfolio preparation
+
+I separated this showcase from the commercial repository, selected customer workflow screenshots and scanned the publication files with Gitleaks.
+
 ## Evidence
 
 - [Database engineering](../architecture/database-design.md)
@@ -18,6 +24,5 @@ MivyTech is a collaborative entrepreneurial project. This portfolio presents eng
 - [Security overview](../security/security-overview.md)
 - [Testing strategy](../testing/testing-strategy.md)
 
-These are project-level engineering areas, not a claim of sole authorship. Individual ownership of specific modules and measurable outcomes should be documented once confirmed.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

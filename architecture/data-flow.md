@@ -1,3 +1,5 @@
+[Français](data-flow.fr.md) | **English**
+
 # Data flows
 
 This document presents a simplified logical view of operational data movement.
@@ -33,4 +35,4 @@ A customer selects items, reviews an order and proceeds through payment processi
 
 The table describes design considerations, not a verified audit of every implementation path.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

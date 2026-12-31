@@ -1,3 +1,5 @@
+[Français](system-design.fr.md) | **English**
+
 # System architecture
 
 MivyTech is a bilingual IT services and commerce platform built around a modular Next.js and TypeScript application.
@@ -28,4 +30,4 @@ The diagram describes logical responsibilities, not physical deployment topology
 
 Docker supports local development. GitHub Actions supports continuous integration.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)

@@ -1,3 +1,5 @@
+[Français](testing-strategy.fr.md) | **English**
+
 # Testing and software quality
 
 MivyTech uses automated testing to support reliable application behavior and regression prevention.
@@ -28,4 +30,4 @@ The following screenshots illustrate scenarios relevant to end-to-end validation
 
 Regression checks should emphasize transaction consistency, duplicate request handling, authorization boundaries and integration failures. Test counts and coverage metrics are omitted until a current, reproducible report is available.
 
-[Return to portfolio](../README.md)
+[Return to portfolio](../README.en.md)
