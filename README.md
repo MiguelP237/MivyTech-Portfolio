@@ -109,7 +109,17 @@ This repository presents selected technical aspects of the project without expos
 
 ## Portfolio Documentation
 
-The application screenshot gallery is available above. Detailed architecture diagrams, database models, data flows and selected technical examples are planned for future documentation updates.
+| Topic | Technical documentation |
+| --- | --- |
+| System architecture | [System design](architecture/system-design.md) |
+| Data engineering | [Database design](architecture/database-design.md) |
+| Operational workflows | [Data flows](architecture/data-flow.md) |
+| Security | [Security overview](security/security-overview.md) |
+| Quality assurance | [Testing strategy](testing/testing-strategy.md) |
+| Project scope | [Project overview](docs/project-overview.md) |
+| Professional profile | [Contribution profile](docs/my-contributions.md) |
+
+The diagrams are simplified public representations, not production schema exports.
 
 ## Professional Focus
 
